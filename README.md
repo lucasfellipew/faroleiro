@@ -1,5 +1,7 @@
 # Faroleiro
 
+Um jogo da **Underdog Games**.
+
 Jogo de navegador: gire a luz do farol para os navios enxergarem as rochas e chegarem ao porto, e espante o dragão.
 
 ## Como jogar
@@ -20,6 +22,7 @@ Tudo fica no `index.html`: regras do jogo, mini motor 3D em canvas, sons e os mo
 | Dragão | `moverMonstros` |
 | Clarão | `clarear` |
 | Desenho da cena | `desenhar` |
+| Abertura da Underdog Games | `abertura Underdog Games` |
 
 ## Ideias para depois
 - Navios piratas (velas pretas) que você deve deixar no escuro
