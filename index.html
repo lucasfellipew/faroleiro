@@ -587,6 +587,66 @@ requestAnimationFrame(quadro);
     }
   }
 
+  /* emblema: cão low poly com coleira de espinhos; metade desenhada e espelhada */
+  function cao(){
+    for(const l of[-1,1]){
+      const c=(a,b)=>l<0?a:b,m=pts=>pts.map(([px,py])=>[px*l,py]);
+      pol(m([[22,-34],[48,-58],[52,-22],[40,-6]]),c('#c8742c','#9d561f'));   // orelha
+      pol(m([[29,-32],[45,-47],[44,-22]]),c('#5a2a22','#47201b'));
+      pol(m([[0,-40],[24,-36],[18,-12],[0,-6]]),c('#f0a54a','#d98c36'));      // testa
+      pol(m([[24,-36],[42,-8],[18,-12]]),c('#d98c36','#b96f27'));
+      pol(m([[18,-12],[42,-8],[44,18],[26,12]]),c('#e8983f','#c67a2c'));      // bochecha
+      pol(m([[0,-6],[18,-12],[26,12],[0,6]]),c('#f6efe0','#ddd3c0'));
+      pol(m([[0,6],[26,12],[44,18],[30,36],[0,30]]),c('#fff8ea','#e6dcc8'));  // focinho
+      pol(m([[0,30],[30,36],[14,46],[0,48]]),c('#d8cdb8','#beb29d'));         // queixo
+      pol(m([[7,-14],[23,-21],[20,-12],[10,-10]]),'#1a1210');                 // olho
+      pol(m([[13,-15],[18,-17],[16,-13]]),'#ffc93c');
+      pol(m([[3,-18],[27,-30],[26,-23],[5,-13]]),'#7a3d18');                  // sobrancelha brava
+      pol(m([[0,24],[17,31],[12,38],[0,35]]),'#2a1512');                      // boca
+      pol(m([[8,28],[13,30],[11,23]]),'#ffffff');                             // presa
+      pol(m([[0,50],[36,38],[40,50],[0,64]]),c('#b8281f','#8f1d17'));         // coleira
+      for(const[px,py]of[[10,55],[27,49]])pol(m([[px-4,py-2],[px+4,py-4],[px+2,py+9]]),c('#e8edf2','#aeb6c0'));
+    }
+    pol([[-11,3],[11,3],[6,14],[0,17],[-6,14]],'#1d1416');                    // nariz
+    pol([[-7,5],[3,5],[-3,9]],'#5a4a50');
+  }
+  function logo(meio,chao,t){
+    const tam=Math.min(112,W*.16,(chao-16)/2.9),base=chao-tam*.78;
+    x.save();x.translate(meio,base);x.textAlign='center';x.textBaseline='alphabetic';x.lineJoin='round';
+    // brasão atrás do cão
+    const hy=-tam*1.55,k=tam/92;
+    x.save();x.translate(0,hy);x.scale(k,k);
+    const hex=r=>Array.from({length:6},(_,i)=>[Math.cos(i*Math.PI/3-Math.PI/2)*r,Math.sin(i*Math.PI/3-Math.PI/2)*r]);
+    pol(hex(76),'#ffc93c');pol(hex(70),'#10131c');pol(hex(63),'#1d2740');
+    pol([[0,-63],[55,-31],[0,0]],'#263252');pol([[-55,31],[0,63],[0,0]],'#161e33');
+    cao();x.restore();
+    // letreiro inclinado, com volume
+    x.save();x.transform(1,0,-.2,1,0,0);
+    x.font=`${tam}px Anton,Impact,sans-serif`;
+    x.strokeStyle='#05070c';x.lineWidth=tam*.2;x.strokeText('UNDERDOG',0,0);
+    for(let i=Math.round(tam*.09);i>0;i--){x.fillStyle=i>tam*.05?'#5c120f':'#a5251d';x.fillText('UNDERDOG',i*.8,i)}
+    x.strokeStyle='#ffc93c';x.lineWidth=tam*.045;x.strokeText('UNDERDOG',0,0);
+    const metal=x.createLinearGradient(0,-tam*.86,0,0);
+    for(const[p,cor]of[[0,'#ffffff'],[.48,'#dfe6ee'],[.52,'#8d9bb0'],[.7,'#c9d3df'],[1,'#ffffff']])metal.addColorStop(p,cor);
+    x.fillStyle=metal;x.fillText('UNDERDOG',0,0);
+    // reflexo que varre as letras depois que o carro passa
+    const r=(t-2.9)*1.1;
+    if(r>0&&r<1){
+      const px=-tam*3+r*tam*6,q=x.createLinearGradient(px-tam*.5,0,px+tam*.5,-tam*.3);
+      q.addColorStop(0,'rgba(255,201,60,0)');q.addColorStop(.5,'rgba(255,214,90,.95)');q.addColorStop(1,'rgba(255,201,60,0)');
+      x.fillStyle=q;x.fillText('UNDERDOG',0,0);
+    }
+    x.restore();
+    // faixa GAMES
+    const a=tam*.22,b=tam*.62,l=tam*1.35;
+    for(const s of[-1,1])pol([[s*(l-4),a+4],[s*(l+tam*.5),a+8],[s*(l+tam*.28),(a+b)/2+6],[s*(l+tam*.5),b+8],[s*(l-4),b]],'#7d1a14');
+    pol([[-l+tam*.08,a],[l+tam*.08,a],[l-tam*.08,b],[-l-tam*.08,b]],'#c92f24');
+    pol([[-l+tam*.08,a],[l+tam*.08,a],[l+tam*.05,a+tam*.05],[-l+tam*.05,a+tam*.05]],'#ff6a55');
+    x.font=`${tam*.3}px Anton,Impact,sans-serif`;x.fillStyle='#ffe9a8';x.textBaseline='middle';
+    x.fillText('★   G  A  M  E  S   ★',0,(a+b)/2+tam*.02);
+    x.restore();
+  }
+
   function quadro(agora){
     if(fim)return;
     const t=ini===null?0:(agora-ini)/1000;
@@ -599,14 +659,7 @@ requestAnimationFrame(quadro);
       const cx=-520*esc+(W+1040*esc)*p;
       // o nome aparece só atrás do carro
       x.save();x.beginPath();x.rect(0,0,Math.max(0,cx-120*esc),H);x.clip();
-      const tam=Math.min(110,W*.16);
-      x.textAlign='center';x.textBaseline='alphabetic';
-      x.font=`italic 900 ${tam}px Anton,Impact,sans-serif`;
-      const base=chao-tam*.75;
-      x.fillStyle='#8a1f1a';x.fillText('UNDERDOG',W/2+5,base+5);
-      x.fillStyle='#f4f1e8';x.fillText('UNDERDOG',W/2,base);
-      x.font=`900 ${tam*.34}px Anton,Impact,sans-serif`;
-      x.fillStyle='#ffc93c';x.fillText('G  A  M  E  S',W/2,base+tam*.48);
+      logo(W/2,chao,t);
       x.restore();
       if(p>0&&p<1){
         x.save();x.translate(cx,chao+14*esc);x.scale(esc,esc);
