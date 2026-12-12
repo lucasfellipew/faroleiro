@@ -10,6 +10,7 @@ Abra o `index.html` no navegador. Não precisa instalar nem compilar nada.
 - Mouse ou dedo: gira o feixe (perto = largo e curto, longe = fino e comprido)
 - Setas ou WASD: o mesmo pelo teclado
 - Espaço: clarão
+- Velas pretas = pirata: deixe no escuro para bater nas rochas (+2); com luz ele desvia e invade a ilha (perde uma vida). Aparece a partir da noite 2
 - P ou Esc: pausa
 
 ## Código
@@ -25,7 +26,6 @@ Tudo fica no `index.html`: regras do jogo, mini motor 3D em canvas, sons e os mo
 | Abertura da Underdog Games | `abertura Underdog Games` |
 
 ## Ideias para depois
-- Navios piratas (velas pretas) que você deve deixar no escuro
 - Dragão que cospe fogo, ou um chefe a cada 5 noites
 
 ## Créditos (todos CC0)
